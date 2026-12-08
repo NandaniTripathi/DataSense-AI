@@ -194,10 +194,4 @@ The included `Dockerfile` builds the frontend and serves everything from one Fas
 
 Uploaded datasets and the metadata DB live in `DATA_DIR` (`/data`, a persistent disk in the Render blueprint).
 
-## Known limitations / next steps
-* Single-user: there is no login. Add JWT auth and a `user_id` on datasets before exposing it publicly with real data.
-* Only the first sheet of an Excel file is loaded; one table per dataset (no joins across files).
-* SQLite is right for a demo and mid-sized files (tested at 4,000 rows; designed for hundreds of thousands). Swap to Postgres/DuckDB for large scale.
-* In-memory rate limiter is per process. Use Redis if you run several workers.
-* Answers stream in one piece (no token streaming yet).
 
